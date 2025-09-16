@@ -1,0 +1,237 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-background: #131416; /* Slight light black */
+  --color-foreground: #e6e6e6; /* Soft light grey text */
+
+  --color-card: #0f1012;
+  --color-card-foreground: #f3f4f6;
+
+  --color-popover: #0f1012;
+  --color-popover-foreground: #f3f4f6;
+
+  --color-primary: #d4af37; /* Royal gold */
+  --color-primary-foreground: #0b0c0e; /* Dark text on gold */
+
+  --color-secondary: #6b7280; /* Neutral grey */
+  --color-secondary-foreground: #e5e7eb;
+
+  --color-muted: #1b1d21; /* Dark muted */
+  --color-muted-foreground: #9ca3af;
+
+  --color-accent: #c9a227; /* Deeper gold accent */
+  --color-accent-foreground: #111317;
+
+  --color-destructive: #ff4444; /* Standard destructive red */
+  --color-destructive-foreground: #ffffff;
+
+  --color-border: #2a2b2f; /* Subtle grey border */
+  --color-input: #1a1b1e; /* Dark input background */
+  --color-ring: #d4af37; /* Gold focus ring */
+
+  --color-chart-1: #b59b2a; /* gold-ish */
+  --color-chart-2: #6b7280; /* grey */
+  --color-chart-3: #31343a; /* deep grey */
+  --color-chart-4: #c9a227; /* accent gold */
+  --color-chart-5: #8d9096; /* mid grey */
+
+  --color-sidebar: #0f1012;
+  --color-sidebar-foreground: #e5e7eb;
+  --color-sidebar-primary: #d4af37;
+  --color-sidebar-primary-foreground: #0b0c0e;
+  --color-sidebar-accent: #17181c;
+  --color-sidebar-accent-foreground: #e5e7eb;
+  --color-sidebar-border: #1f2126;
+  --color-sidebar-ring: #d4af37;
+
+  --radius-lg: 0.5rem;
+  --radius-md: calc(0.5rem - 2px);
+  --radius-sm: calc(0.5rem - 4px);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+
+  --font-heading: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif; /* Apple San Francisco system stack */
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif; /* Apple San Francisco system stack */
+
+  /* Heart loader keyframes */
+  @keyframes cssload-square {
+    50% {
+      border-radius: 100%;
+      transform: scale(0.5) rotate(-45deg);
+    }
+    100% {
+      transform: scale(1) rotate(-45deg);
+    }
+  }
+  @keyframes cssload-heart {
+    50% { transform: rotate(360deg); }
+    100% { transform: rotate(720deg); }
+  }
+  @keyframes cssload-heartL { 60% { transform: scale(0.4); } }
+  @keyframes cssload-heartR { 40% { transform: scale(0.4); } }
+  @keyframes cssload-shadow {
+    50% {
+      transform: scale(0.5);
+      border-color: var(--muted-foreground);
+    }
+  }
+
+  /* Marquee keyframes for InfiniteHero */
+  @keyframes marquee-left {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0%); }
+  }
+  @keyframes marquee-right {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-border);
+  }
+}
+
+@layer utilities {
+  body {
+    font-family: var(--font-body);
+  }
+}
+
+@layer base {
+  :root {
+    --background: var(--color-background);
+    --foreground: var(--color-foreground);
+    --card: var(--color-card);
+    --card-foreground: var(--color-card-foreground);
+    --popover: var(--color-popover);
+    --popover-foreground: var(--color-popover-foreground);
+    --primary: var(--color-primary);
+    --primary-foreground: var(--color-primary-foreground);
+    --secondary: var(--color-secondary);
+    --secondary-foreground: var(--color-secondary-foreground);
+    --muted: var(--color-muted);
+    --muted-foreground: var(--color-muted-foreground);
+    --accent: var(--color-accent);
+    --accent-foreground: var(--color-accent-foreground);
+    --destructive: var(--color-destructive);
+    --destructive-foreground: var(--color-destructive-foreground);
+    --border: var(--color-border);
+    --input: var(--color-input);
+    --ring: var(--color-ring);
+    --chart-1: var(--color-chart-1);
+    --chart-2: var(--color-chart-2);
+    --chart-3: var(--color-chart-3);
+    --chart-4: var(--color-chart-4);
+    --chart-5: var(--color-chart-5);
+    --radius: var(--radius-lg);
+    --sidebar-background: var(--color-sidebar);
+    --sidebar-foreground: var(--color-sidebar-foreground);
+    --sidebar-primary: var(--color-sidebar-primary);
+    --sidebar-primary-foreground: var(--color-sidebar-primary-foreground);
+    --sidebar-accent: var(--color-sidebar-accent);
+    --sidebar-accent-foreground: var(--color-sidebar-accent-foreground);
+    --sidebar-border: var(--color-sidebar-border);
+    --sidebar-ring: var(--color-sidebar-ring);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--color-primary); /* Headings use gold for emphasis */
+  }
+
+  .container {
+    margin-inline: auto;
+    padding-inline: 2rem;
+  }
+
+  /* Heart loader styles (Tailwind-compatible base CSS) */
+  .cssload-main { position: relative; }
+  .cssload-main * { font-size: 62px; }
+
+  .cssload-heart {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    animation: cssload-heart 2.88s cubic-bezier(0.75, 0, 0.5, 1) infinite;
+  }
+
+  .cssload-heartL,
+  .cssload-heartR,
+  .cssload-square {
+    width: 1em;
+    height: 1em;
+    border: 1px solid var(--primary);
+    background-color: var(--primary);
+    display: block;
+    position: absolute;
+  }
+
+  .cssload-heartL,
+  .cssload-heartR { border-radius: 100%; }
+
+  .cssload-heartL {
+    transform: translate(-28px, -27px);
+    animation: cssload-heartL 2.88s cubic-bezier(0.75, 0, 0.5, 1) infinite;
+  }
+
+  .cssload-heartR {
+    transform: translate(28px, -27px);
+    animation: cssload-heartR 2.88s cubic-bezier(0.75, 0, 0.5, 1) infinite;
+  }
+
+  .cssload-square {
+    transform: scale(1) rotate(-45deg);
+    animation: cssload-square 2.88s cubic-bezier(0.75, 0, 0.5, 1) infinite;
+  }
+
+  .cssload-shadow {
+    position: absolute;
+    left: 50%;
+    top: calc(50% + 97px);
+    transform: translateX(-50%);
+    width: 1em;
+    height: 0.24em;
+    background-color: var(--muted-foreground);
+    border: 1px solid var(--muted-foreground);
+    border-radius: 50%;
+    animation: cssload-shadow 2.88s cubic-bezier(0.75, 0, 0.5, 1) infinite;
+  }
+}
+
+/* Hide Next.js error overlay portal */
+nextjs-portal {
+  display: none !important;
+}
